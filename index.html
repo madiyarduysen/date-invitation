@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Invitation</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f7f9fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      position: relative;
+    }
+    .logo {
+      width: 120px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      color: #003366; /* NU Navy */
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #555;
+      font-size: 16px;
+    }
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 25px;
+      min-height: 60px;
+    }
+    button {
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    #yesBtn {
+      background-color: #28a745;
+      color: white;
+      font-weight: bold;
+    }
+    #noBtn {
+      background-color: #dc3545;
+      color: white;
+      font-weight: bold;
+    }
+    .form-group {
+      margin-top: 20px;
+      text-align: left;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #333;
+      font-weight: 600;
+    }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      margin-bottom: 15px;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img class="logo" src="https://nu.edu.kz/themes/custom/nu/logo.png" alt="NU Logo">
+    
+    <div id="step1">
+      <h1>Will you go on a date with me? ❤️</h1>
+      <p>NU studies are tough, but spending time with you is easy.</p>
+      
+      <div class="btn-container">
+        <button id="yesBtn" onclick="nextStep()">Yes!</button>
+        <button id="noBtn" onclick="shrinkNo()">No</button>
+      </div>
+    </div>
+
+    <div id="step2" class="hidden">
+      <h1>Woohoo! 🎉</h1>
+      <p>Pick a date and time that works best for you:</p>
+      
+      <form id="dateForm">
+        <div class="form-group">
+          <label for="dateSelect">Choose Date:</label>
+          <select id="dateSelect" required>
+            <option value="September 3">September 3</option>
+            <option value="September 4">September 4</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="timeSelect">Choose Time:</label>
+          <input type="time" id="timeSelect" required>
+        </div>
+
+        <button type="submit" id="yesBtn" style="width: 100%;">Confirm</button>
+      </form>
+    </div>
+
+    <div id="step3" class="hidden">
+      <h1>It's a Date! ✨</h1>
+      <p id="finalMessage"></p>
+    </div>
+  </div>
+
+  <script>
+    let yesScale = 1;
+    let noScale = 1;
+
+    function shrinkNo() {
+      yesScale += 0.3;
+      noScale -= 0.2;
+
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+
+      yesBtn.style.transform = `scale(${yesScale})`;
+      
+      if (noScale <= 0.2) {
+        noBtn.style.display = 'none';
+      } else {
+        noBtn.style.transform = `scale(${noScale})`;
+      }
+    }
+
+    function nextStep() {
+      document.getElementById('step1').classList.add('hidden');
+      document.getElementById('step2').classList.remove('hidden');
+    }
+
+    document.getElementById('dateForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const date = document.getElementById('dateSelect').value;
+      const time = document.getElementById('timeSelect').value;
+      
+      document.getElementById('step2').classList.add('hidden');
+      document.getElementById('step3').classList.remove('hidden');
+      document.getElementById('finalMessage').innerText = `Can't wait to see you on ${date} at ${time}!`;
+    });
+  </script>
+
+</body>
+</html>
